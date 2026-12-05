@@ -1,0 +1,5 @@
+{
+  "FLAVOR": "development",
+  "API_BASE_URL": "https://dev-api.example.com",
+  "USE_MOCK_API": false
+}

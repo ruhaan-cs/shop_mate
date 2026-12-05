@@ -1,0 +1,14 @@
+{
+    "@@locale": "en",
+    "homeTitle": "Home",
+    "homeWelcome": "Welcome to Shop Mate",
+    "retry": "Try again",
+    "emptyDefault": "Nothing here yet",
+    "errorNetwork": "No internet connection. Check your connection and try again.",
+    "errorTimeout": "The server is taking too long. Try again.",
+    "errorUnauthorized": "Your session has expired. Please sign in again.",
+    "errorServer": "Something went wrong on our side. Try again later.",
+    "errorUnknown": "Something went wrong. Try again.",
+    "errorPageNotFound": "This page doesn't exist.",
+    "goHome": "Go to home"
+}

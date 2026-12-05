@@ -1,0 +1,14 @@
+{
+    "@@locale": "es",
+    "homeTitle": "Inicio",
+    "homeWelcome": "Bienvenido a Shop Mate",
+    "retry": "Intentar de nuevo",
+    "emptyDefault": "Aún no hay nada aquí",
+    "errorNetwork": "Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.",
+    "errorTimeout": "El servidor tarda demasiado. Inténtalo de nuevo.",
+    "errorUnauthorized": "Tu sesión ha expirado. Inicia sesión de nuevo.",
+    "errorServer": "Algo salió mal de nuestro lado. Inténtalo más tarde.",
+    "errorUnknown": "Algo salió mal. Inténtalo de nuevo.",
+    "errorPageNotFound": "Esta página no existe.",
+    "goHome": "Ir al inicio"
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>catalog · debrief</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --ink: #141821; --muted: #5d6573;
+    --line: #e3e6eb; --accent: #0a6cff; --accent-soft: #e8f0ff; --ok: #12805c;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116; --card: #161a21; --ink: #e8ebf0; --muted: #98a1ae;
+      --line: #262c36; --accent: #5b9dff; --accent-soft: #16233a; --ok: #3ccf91;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 16px 80px; }
+  header { margin-bottom: 32px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.02em; }
+  .goal { color: var(--muted); font-size: 17px; max-width: 70ch; margin: 0; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 28px 0 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-top: 18px; }
+  h2 { font-size: 17px; margin: 0 0 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .grid2 section { margin-top: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 6px 0; }
+  li b { font-weight: 600; }
+  .tasks { list-style: none; padding: 0; }
+  .tasks li { display: flex; gap: 10px; align-items: baseline; }
+  .tasks .n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; display: inline-grid; place-items: center; }
+  .tasks small { color: var(--muted); display: block; }
+  .mermaid { display: flex; justify-content: center; overflow-x: auto; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+  .shots > p { grid-column: 1 / -1; color: var(--muted); margin: 0; }
+  figure { margin: 0; }
+  figure img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .done { color: var(--ok); font-weight: 600; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Feature debrief</div>
+    <h1>Catalog</h1>
+    <p class="goal">A shopper can browse a bundled 30-product catalog on Home, filter it by category, and open a product's details, fully offline.</p>
+    <div class="meta">2026-12-06 · branch <code>feat/catalog</code> · <span class="done">Complete</span></div>
+  </header>
+
+  <div class="stats">
+    <!-- one .stat per number: tasks, commits, tests added, files changed -->
+    <div class="stat"><b>6</b><span>tasks</span></div><div class="stat"><b>7</b><span>commits</span></div><div class="stat"><b>21</b><span>tests added</span></div><div class="stat"><b>56</b><span>files changed</span></div>
+  </div>
+
+  <section>
+    <h2>How the work was split</h2>
+    <pre class="mermaid">
+flowchart LR
+  T1["1 Mock gate + fixture"]:::done --> T2["2 Core catalog"]:::done
+  T2 --> T3["3 Catalog list"]:::done
+  T3 --> T4["4 Category chips"]:::done
+  T3 --> T5["5 Product detail"]:::done
+  T3 --> T6["6 Ask ShopMate FAB"]:::done
+  classDef done fill:#12805c,stroke:#12805c,color:#fff
+    </pre>
+  </section>
+
+  <div class="grid2" style="margin-top:18px">
+    <section>
+      <h2>What each task delivered</h2>
+      <ul class="tasks">
+        <li><span class="n">1</span><div><b>Mock gate + fixture</b><small>Mock API now on in dev and staging, never production; 30-product fixture added.</small></div></li>
+        <li><span class="n">2</span><div><b>Core catalog: model, repository, price format</b><small>Product, Category, CatalogRepository with in-memory cache, and "$12.00" price helper.</small></div></li>
+        <li><span class="n">3</span><div><b>Catalog list on Home</b><small>CatalogCubit and tiles on Home with loading, empty, error and retry states.</small></div></li>
+        <li><span class="n">4</span><div><b>Category filter chips</b><small>All/Kitchen/Kids/Home/Outdoor/Tech chips filter the list client-side.</small></div></li>
+        <li><span class="n">5</span><div><b>Product detail page</b><small>/products/:id with name, price, category, description and tags; tile tap opens it.</small></div></li>
+        <li><span class="n">6</span><div><b>Ask ShopMate FAB + placeholder route</b><small>Home FAB opens a "coming soon" /assistant page that SHOP-2 will replace.</small></div></li>
+        
+      </ul>
+    </section>
+    <section>
+      <h2>Key decisions</h2>
+      <ul>
+        <li><b>Shared catalog code in <code>lib/core/catalog/</code></b> - SHOP-2 reads it too, and features cannot import each other.</li>
+        <li><b>Mock gate is <code>Env.useMockApi &amp;&amp; !Env.isProduction</code></b> - staging honors USE_MOCK_API while production can never mock.</li>
+        <li><b>Bundled fixture, bare product list</b> - simplest option offline; a real API would replace it.</li>
+        <li><b>Price formatted from integer cents only</b> - avoids float rounding; intl en_AU gives "$12.00".</li>
+        <li><b>Filter is client-side in CatalogCubit</b> - the cubit keeps the full cached list, so no extra requests.</li>
+        <li><b>Detail page loads by id (<code>byId</code>)</b> - deep links and cold starts work; unknown id shows the error state.</li>
+        <li><b>FAB navigates by path string</b> - Home does not import the assistant feature.</li>
+        
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>Architecture</h2>
+    <pre class="mermaid">
+flowchart LR
+  HP["HomePage + FAB"] --> CP["CatalogPage / CatalogView"]
+  CP --> CC["CatalogCubit (Cubit)"]
+  PD["ProductDetailPage / View"] --> PC["ProductDetailCubit (Cubit)"]
+  CC --> R["CatalogRepository (core)"]
+  PC --> R
+  R --> D["Dio"]
+  D --> M["MockApiInterceptor"]
+  M --> F[("assets/mock_api/get_products.json")]
+  CP -- "context.push" --> RT["GoRouter"]
+  HP -- "context.push" --> RT
+  RT --> PD
+  RT --> AP["AssistantPage (placeholder)"]
+    </pre>
+  </section>
+
+  <section>
+    <h2>Main flow</h2>
+    <pre class="mermaid">
+sequenceDiagram
+  actor U as Shopper
+  participant V as CatalogView
+  participant C as CatalogCubit
+  participant R as CatalogRepository
+  participant M as Mock fixture
+  participant P as ProductDetailPage
+  U->>V: opens Home
+  V->>C: load()
+  C->>R: getAll()
+  R->>M: GET /products
+  M-->>R: 30 products
+  R-->>C: Success (cached)
+  C-->>V: success(products)
+  U->>V: taps Kitchen chip
+  V->>C: select(kitchen)
+  C-->>V: filtered list
+  U->>V: taps a product tile
+  V->>P: push /products/:id
+  P->>R: byId(id)
+  R-->>P: Product (from cache)
+    </pre>
+  </section>
+
+  <section>
+    <h2>Current output</h2>
+    <div class="shots">
+      <figure><img src="shots/3-catalog-list.png" alt="Catalog list on Home"><figcaption>Catalog list on Home</figcaption></figure>
+      <figure><img src="shots/4-category-chips-dark.png" alt="Category chips, dark mode"><figcaption>Category chips, dark mode</figcaption></figure>
+      <figure><img src="shots/4-category-chips-large-text.png" alt="Category chips at large text"><figcaption>Category chips at large text</figcaption></figure>
+      <figure><img src="shots/5-product-detail.png" alt="Product detail"><figcaption>Product detail</figcaption></figure>
+      <figure><img src="shots/5-product-detail-dark.png" alt="Product detail, dark mode"><figcaption>Product detail, dark mode</figcaption></figure>
+      <figure><img src="shots/5-product-detail-large-text.png" alt="Product detail at large text"><figcaption>Product detail at large text</figcaption></figure>
+      <figure><img src="shots/6-assistant-fab.png" alt="Ask ShopMate FAB on Home"><figcaption>Ask ShopMate FAB on Home</figcaption></figure>
+      
+    </div>
+  </section>
+
+  <section>
+    <h2>Worth knowing</h2>
+    <ul>
+      <li>The FAB overlaps the bottom of the product list because <code>catalog_list</code> has no bottom padding yet.</li>
+      <li><code>ProductDetailCubit</code> has no unit test; the plan only required the detail widget test.</li>
+      <li>All 30 products are invented and served from a mock; swap the fixture for a real API when one exists.</li>
+      <li><code>AssistantPage</code> is a placeholder: SHOP-2 replaces it at the same <code>/assistant</code> path.</li>
+      
+    </ul>
+  </section>
+
+  <footer>Generated by fledge · /fledge:debrief</footer>
+</main>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', fontFamily: 'system-ui, sans-serif' });
+</script>
+</body>
+</html>

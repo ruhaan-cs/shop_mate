@@ -10,5 +10,14 @@
     "errorServer": "Algo salió mal de nuestro lado. Inténtalo más tarde.",
     "errorUnknown": "Algo salió mal. Inténtalo de nuevo.",
     "errorPageNotFound": "Esta página no existe.",
-    "goHome": "Ir al inicio"
+    "goHome": "Ir al inicio",
+    "catalogEmpty": "Aún no hay productos",
+    "categoryAll": "Todos",
+    "categoryKitchen": "Cocina",
+    "categoryKids": "Niños",
+    "categoryHome": "Hogar",
+    "categoryOutdoor": "Exterior",
+    "categoryTech": "Tecnología",
+    "assistantTitle": "Pregunta a ShopMate",
+    "assistantComingSoon": "Próximamente"
 }

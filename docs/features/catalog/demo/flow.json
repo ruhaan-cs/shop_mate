@@ -1,0 +1,14 @@
+{
+  "title": "Catalog: browse, filter, detail, Ask ShopMate",
+  "pause": 0.8,
+  "steps": [
+    { "caption": "Home lists the 30 bundled products", "do": [["set-device-config", "--reset", "--platform-brightness", "light"]] },
+    { "caption": "Kitchen chip filters the list", "do": [["tap", "--key", "category_chip_kitchen"]] },
+    { "caption": "Tapping a product opens its details", "do": [["tap", "--key", "product_tile_P001"]] },
+    { "caption": "Back returns to the filtered list", "do": [["press-back-button"]] },
+    { "caption": "Ask ShopMate opens the placeholder", "do": [["tap", "--key", "open_assistant_fab"]] },
+    { "caption": "All chip restores the full list (dark mode)", "do": [["press-back-button"], ["tap", "--key", "category_chip_all"], ["set-device-config", "--platform-brightness", "dark"]] },
+    { "caption": "Large text (1.5x) stays usable", "do": [["set-device-config", "--platform-brightness", "light", "--text-scale", "1.5"]] },
+    { "caption": "Reset", "do": [["set-device-config", "--reset"]], "shot": false }
+  ]
+}

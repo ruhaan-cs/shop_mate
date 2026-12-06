@@ -1,0 +1,1 @@
+Tapping a product opens its details

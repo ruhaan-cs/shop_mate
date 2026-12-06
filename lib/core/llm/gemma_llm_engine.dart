@@ -75,25 +75,14 @@ class GemmaLlmEngine implements LlmEngine {
     }
   }
 
-  /// GPU first, CPU when the GPU can't run the model.
-  Future<InferenceModel> _createModel() async {
-    try {
-      return await FlutterGemma.getActiveModel(
-        maxTokens: _kContextTokens,
-        preferredBackend: PreferredBackend.gpu,
-      );
-    } on Object catch (e, s) {
-      appLog(
-        '[GemmaLlmEngine.load] gpu failed, using cpu',
-        error: e,
-        stackTrace: s,
-      );
-      return FlutterGemma.getActiveModel(
-        maxTokens: _kContextTokens,
-        preferredBackend: PreferredBackend.cpu,
-      );
-    }
-  }
+  // simplified: CPU only. The GPU backend uploads the weights to Metal
+  // buffers and took the app to ~1.9 GB within seconds on an iPhone 16, so
+  // iOS killed it (jetsam) mid-load; an OS kill can't be caught, so a
+  // GPU-then-CPU fallback never ran. Revisit GPU only if CPU is too slow.
+  Future<InferenceModel> _createModel() => FlutterGemma.getActiveModel(
+    maxTokens: _kContextTokens,
+    preferredBackend: PreferredBackend.cpu,
+  );
 
   @override
   Stream<String> generate(String prompt) async* {

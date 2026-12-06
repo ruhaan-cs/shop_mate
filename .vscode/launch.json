@@ -5,6 +5,7 @@
       "name": "Launch development",
       "request": "launch",
       "type": "dart",
+      "flutterMode": "debug",
       "program": "lib/main_development.dart",
       "args": [
         "--flavor",
@@ -18,6 +19,7 @@
       "name": "Launch staging",
       "request": "launch",
       "type": "dart",
+      "flutterMode": "debug",
       "program": "lib/main_staging.dart",
       "args": [
         "--flavor",
@@ -31,6 +33,7 @@
       "name": "Launch production",
       "request": "launch",
       "type": "dart",
+      "flutterMode": "debug",
       "program": "lib/main_production.dart",
       "args": [
         "--flavor",
@@ -38,6 +41,114 @@
         "--target",
         "lib/main_production.dart",
         "--dart-define-from-file=env/production.json"
+      ]
+    },
+    {
+      "name": "Launch development (release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "program": "lib/main_development.dart",
+      "args": [
+        "--flavor",
+        "development",
+        "--target",
+        "lib/main_development.dart",
+        "--dart-define-from-file=env/development.json"
+      ]
+    },
+    {
+      "name": "Launch staging (release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "program": "lib/main_staging.dart",
+      "args": [
+        "--flavor",
+        "staging",
+        "--target",
+        "lib/main_staging.dart",
+        "--dart-define-from-file=env/staging.json"
+      ]
+    },
+    {
+      "name": "Launch production (release)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "release",
+      "program": "lib/main_production.dart",
+      "args": [
+        "--flavor",
+        "production",
+        "--target",
+        "lib/main_production.dart",
+        "--dart-define-from-file=env/production.json"
+      ]
+    },
+    {
+      "name": "Launch development (profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "program": "lib/main_development.dart",
+      "args": [
+        "--flavor",
+        "development",
+        "--target",
+        "lib/main_development.dart",
+        "--dart-define-from-file=env/development.json"
+      ]
+    },
+    {
+      "name": "Launch staging (profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "program": "lib/main_staging.dart",
+      "args": [
+        "--flavor",
+        "staging",
+        "--target",
+        "lib/main_staging.dart",
+        "--dart-define-from-file=env/staging.json"
+      ]
+    },
+    {
+      "name": "Launch production (profile)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "program": "lib/main_production.dart",
+      "args": [
+        "--flavor",
+        "production",
+        "--target",
+        "lib/main_production.dart",
+        "--dart-define-from-file=env/production.json"
+      ]
+    },
+    {
+      "name": "Attach to Device",
+      "request": "attach",
+      "type": "dart"
+    },
+    {
+      "name": "Run All Tests (development env)",
+      "request": "launch",
+      "type": "dart",
+      "program": "test",
+      "toolArgs": [
+        "--dart-define-from-file=env/development.json"
+      ]
+    },
+    {
+      "name": "Update Goldens (Current Test)",
+      "request": "launch",
+      "type": "dart",
+      "program": "${file}",
+      "toolArgs": [
+        "--update-goldens",
+        "--dart-define-from-file=env/development.json"
       ]
     },
     {

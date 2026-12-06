@@ -1,5 +1,6 @@
 {
   "FLAVOR": "development",
   "API_BASE_URL": "https://dev-api.example.com",
-  "USE_MOCK_API": true
+  "USE_MOCK_API": true,
+  "LLM_ENGINE": "fake"
 }

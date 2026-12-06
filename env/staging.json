@@ -1,5 +1,6 @@
 {
   "FLAVOR": "staging",
   "API_BASE_URL": "https://staging-api.example.com",
-  "USE_MOCK_API": true
+  "USE_MOCK_API": true,
+  "LLM_ENGINE": "gemma"
 }

@@ -1,0 +1,1 @@
+Tapping a card opens the product detail page

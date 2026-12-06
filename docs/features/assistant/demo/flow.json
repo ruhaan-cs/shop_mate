@@ -1,0 +1,14 @@
+{
+  "title": "Assistant: ask, streamed answer with product cards, open a product",
+  "pause": 1.2,
+  "steps": [
+    { "caption": "Catalog with the Ask ShopMate button", "do": [["set-device-config", "--reset", "--platform-brightness", "light"]] },
+    { "caption": "Chat opens with starter questions", "do": [["tap", "--key", "open_assistant_fab"]] },
+    { "caption": "Starter answer: cards and tok/s badge", "do": [["tap", "--key", "starter_chip_0"]] },
+    { "caption": "Tapping a card opens the product detail page", "do": [["tap", "--key", "product_card_P002"]] },
+    { "caption": "Back returns to the chat with the answer intact", "do": [["press-back-button"]] },
+    { "caption": "Off-catalog question gets the fixed reply, no cards", "do": [["enter-text", "--key", "chat_input", "--input", "asdfgh"], ["tap", "--key", "chat_send"]] },
+    { "caption": "Large text (1.5x) stays usable", "do": [["set-device-config", "--text-scale", "1.5"]] },
+    { "caption": "Reset", "do": [["set-device-config", "--reset"]], "shot": false }
+  ]
+}

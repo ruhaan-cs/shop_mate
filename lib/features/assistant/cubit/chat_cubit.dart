@@ -20,6 +20,10 @@ part 'chat_state.dart';
 /// Longest question `send` accepts.
 const kMaxQuestionLength = 300;
 
+/// Streamed text reaches the UI at most this often (the first chunk is
+/// immediate); the rest is flushed when the answer ends or is stopped.
+const _kEmitInterval = Duration(milliseconds: 50);
+
 /// Runs the assistant pipeline: retrieve products, build the prompt, stream
 /// the engine's answer, turn `[[ID]]` tokens into catalog cards. History
 /// lives in memory only.
@@ -36,6 +40,9 @@ class ChatCubit extends Cubit<ChatState> with SafeRun<ChatState> {
   // into a newer answer.
   int _run = 0;
 
+  // Text of the answer being streamed. Ahead of the state between emits.
+  final _answer = StringBuffer();
+
   /// Asks [text]. Ignored when empty, over [kMaxQuestionLength] characters
   /// or while an answer is streaming.
   Future<void> send(String text) => safeRun(
@@ -51,6 +58,7 @@ class ChatCubit extends Cubit<ChatState> with SafeRun<ChatState> {
       }
       final history = _history();
       final run = ++_run;
+      _answer.clear();
       emit(
         ChatState(
           messages: [
@@ -71,7 +79,7 @@ class ChatCubit extends Cubit<ChatState> with SafeRun<ChatState> {
           catalog = value;
         case Failure(:final failure):
           appLog('[ChatCubit.send] catalog failed: ${failure.message}');
-          if (isClosed) return;
+          if (isClosed || run != _run) return;
           _updateLast(
             (m) => m.copyWith(status: MessageStatus.error, failure: failure),
           );
@@ -81,11 +89,12 @@ class ChatCubit extends Cubit<ChatState> with SafeRun<ChatState> {
 
       final products = _retriever.retrieve(question, catalog);
       if (products.isEmpty) {
-        appLog('[ChatCubit.send] no matching products, engine skipped');
+        appLog('[ChatCubit.send] products=0, engine skipped');
         _updateLast((m) => m.copyWith(status: MessageStatus.noMatch));
         return;
       }
 
+      appLog('[ChatCubit.send] products=${products.length}');
       final prompt = _promptBuilder.build(
         question: question,
         products: products,
@@ -103,22 +112,41 @@ class ChatCubit extends Cubit<ChatState> with SafeRun<ChatState> {
       appLog('[ChatCubit.stop]');
       if (!state.isGenerating) return;
       _run++;
-      _updateLast((m) => m.copyWith(status: MessageStatus.stopped));
+      _updateLast(
+        (m) =>
+            m.copyWith(text: _answerOr(m.text), status: MessageStatus.stopped),
+      );
       await _engine.cancel();
     },
   );
 
   Future<void> _stream(String prompt, List<Product> catalog, int run) async {
     final clock = Stopwatch();
+    final sinceEmit = Stopwatch();
     var chunks = 0;
-    final text = StringBuffer();
-    await for (final chunk in _engine.generate(prompt)) {
-      if (isClosed || run != _run) return;
-      if (chunks == 0) clock.start();
-      chunks++;
-      text.write(chunk);
-      _updateLast((m) => m.copyWith(text: text.toString()));
+    try {
+      await for (final chunk in _engine.generate(prompt)) {
+        if (isClosed || run != _run) return;
+        if (chunks == 0) clock.start();
+        chunks++;
+        _answer.write(chunk);
+        if (chunks == 1 || sinceEmit.elapsed >= _kEmitInterval) {
+          sinceEmit
+            ..reset()
+            ..start();
+          _updateLast((m) => m.copyWith(text: _answer.toString()));
+        }
+      }
+    } on Object catch (e, s) {
+      // Stopping can make the engine throw while its stream winds down. That
+      // is expected: it must not touch a newer answer or be reported.
+      if (isClosed || run != _run) {
+        appLog('[ChatCubit.send] stale stream ended', error: e, stackTrace: s);
+        return;
+      }
+      rethrow;
     }
+    final text = _answer;
     if (isClosed || run != _run) return;
 
     final parsed = AnswerParser.parse(text.toString(), catalog);
@@ -126,11 +154,17 @@ class ChatCubit extends Cubit<ChatState> with SafeRun<ChatState> {
       appLog('[ChatCubit.send] dropped unknown ids ${parsed.unknownIds}');
     }
     final seconds = clock.elapsedMicroseconds / Duration.microsecondsPerSecond;
+    final tokensPerSecond = chunks / (seconds > 0 ? seconds : 1e-6);
+    appLog(
+      '[ChatCubit.send] done chunks=$chunks '
+      'tokPerSec=${tokensPerSecond.toStringAsFixed(1)}',
+    );
     _updateLast(
       (m) => m.copyWith(
+        text: text.toString(),
         status: MessageStatus.done,
         products: parsed.products,
-        tokensPerSecond: chunks / (seconds > 0 ? seconds : 1e-6),
+        tokensPerSecond: tokensPerSecond,
       ),
     );
   }
@@ -148,10 +182,19 @@ class ChatCubit extends Cubit<ChatState> with SafeRun<ChatState> {
     return ChatState(
       messages: [
         ...messages.take(messages.length - 1),
-        messages.last.copyWith(status: MessageStatus.error, failure: failure),
+        messages.last.copyWith(
+          text: _answerOr(messages.last.text),
+          status: MessageStatus.error,
+          failure: failure,
+        ),
       ],
     );
   }
+
+  /// The streamed text including chunks not emitted yet, or [fallback] when
+  /// nothing was streamed.
+  String _answerOr(String fallback) =>
+      _answer.isEmpty ? fallback : _answer.toString();
 
   void _updateLast(ChatMessage Function(ChatMessage last) update) {
     final messages = state.messages;

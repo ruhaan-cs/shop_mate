@@ -32,10 +32,6 @@ bool operator ==(Object other) {
 @override
 int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(messages));
 
-@override
-String toString() {
-  return 'ChatState(messages: $messages)';
-}
 
 
 }
@@ -234,10 +230,6 @@ bool operator ==(Object other) {
 @override
 int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_messages));
 
-@override
-String toString() {
-  return 'ChatState(messages: $messages)';
-}
 
 
 }

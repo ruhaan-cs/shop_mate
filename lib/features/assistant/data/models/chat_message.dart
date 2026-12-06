@@ -35,4 +35,12 @@ abstract class ChatMessage with _$ChatMessage {
     double? tokensPerSecond,
     AppFailure? failure,
   }) = _ChatMessage;
+
+  const ChatMessage._();
+
+  /// No text: messages can end up in logs and crash breadcrumbs.
+  @override
+  String toString() =>
+      'ChatMessage(isUser: $isUser, status: ${status.name}, '
+      'chars: ${text.length}, products: ${products.length})';
 }

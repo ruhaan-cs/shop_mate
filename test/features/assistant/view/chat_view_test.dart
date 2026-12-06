@@ -145,6 +145,39 @@ void main() {
       expect(find.byKey(const Key('chat_send')), findsOneWidget);
     });
 
+    testWidgets('sends the starter question when a chip is tapped', (
+      tester,
+    ) async {
+      whenListen(
+        cubit,
+        const Stream<ChatState>.empty(),
+        initialState: const ChatState(),
+      );
+      await pumpView(tester);
+
+      expect(find.byKey(const Key('starter_chip_0')), findsOneWidget);
+      expect(find.byKey(const Key('starter_chip_1')), findsOneWidget);
+      expect(find.byKey(const Key('starter_chip_2')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('starter_chip_0')));
+      await tester.pump();
+
+      verify(() => cubit.send('A lunchbox for school')).called(1);
+    });
+
+    testWidgets('hides the starter chips once there are messages', (
+      tester,
+    ) async {
+      whenListen(
+        cubit,
+        const Stream<ChatState>.empty(),
+        initialState: const ChatState(messages: [question]),
+      );
+      await pumpView(tester);
+
+      expect(find.byKey(const Key('starter_chip_0')), findsNothing);
+    });
+
     testWidgets('does not overflow at 1.5x text scale', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.5;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

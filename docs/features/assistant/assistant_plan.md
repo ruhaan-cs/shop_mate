@@ -31,6 +31,8 @@ Run on: ios <!-- iPhone 16 for the real model, iOS Simulator (iPhone 17 Pro) wit
 - Input: trimmed, no empty send, max 300 chars. Strings in `app_en.arb` + `app_es.arb`. 48dp targets, semantics labels, usable at 1.5x text, dark mode via theme.
 - Picks kept: starter-question chips, auto-scroll (stops if user scrolls up), non-blocking load with progress, throttled rebuilds while streaming (~50 ms), never log chat text, content-free logs at load / generate / cancel.
 
+- Task 6 additions: `flutter_gemma` + `flutter_gemma_mediapipe` added (the plan's choice; the latter is now `flutter_edge_ai_mediapipe`, final release under the old name). Memory entitlements skipped (free Apple ID signing; add `Runner.entitlements` only if iOS kills the app). Context window 1536 tokens.
+
 ## Code map
 - Touches: `lib/features/assistant/` (only `view/assistant_page.dart` placeholder exists), new `lib/core/llm/`, `lib/core/env/env.dart`, `env/{development,staging,production}.json`, `lib/core/di/injection.dart`, `lib/l10n/arb/app_{en,es}.arb`, `pubspec.yaml`, `ios/`
 - Copy patterns from: `lib/features/catalog/` (cubits with `SafeRun`, page provides cubit via `getIt()`, view split, `view/widgets/`); tests in `test/features/catalog/`, helpers `test/helpers/{pump_app,stub_catalog}.dart`

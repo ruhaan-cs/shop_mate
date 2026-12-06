@@ -1,6 +1,9 @@
+import 'package:bloc/bloc.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shop_mate/bootstrap.dart';
 import 'package:shop_mate/core/catalog/catalog_repository.dart';
 import 'package:shop_mate/core/llm/fake_llm_engine.dart';
 import 'package:shop_mate/core/llm/llm_engine.dart';
@@ -39,7 +42,7 @@ void main() {
 
   group('ChatCubit.send', () {
     blocTest<ChatCubit, ChatState>(
-      'emits streaming states and then done with cards and tok/s',
+      'emits streaming, then done with the full text, cards and tok/s',
       build: () => ChatCubit(
         FakeLlmEngine(wordDelay: Duration.zero, answer: 'Try [[P003]] now'),
         repository,
@@ -48,8 +51,7 @@ void main() {
       expect: () => [
         _lastMessage(status: MessageStatus.streaming, text: ''),
         _lastMessage(status: MessageStatus.streaming, text: 'Try '),
-        _lastMessage(status: MessageStatus.streaming, text: 'Try [[P003]] '),
-        _lastMessage(status: MessageStatus.streaming, text: 'Try [[P003]] now'),
+        // The other chunks arrive within one emit interval: batched.
         _lastMessage(
           status: MessageStatus.done,
           text: 'Try [[P003]] now',
@@ -65,6 +67,26 @@ void main() {
         expect(cubit.state.isGenerating, isFalse);
       },
     );
+
+    test('batches many chunks into far fewer emissions and keeps the '
+        'final text complete', () async {
+      final words = List.generate(200, (i) => 'w$i');
+      final cubit = ChatCubit(
+        FakeLlmEngine(wordDelay: Duration.zero, answer: words.join(' ')),
+        repository,
+      );
+      addTearDown(cubit.close);
+      final emissions = <ChatState>[];
+      final subscription = cubit.stream.listen(emissions.add);
+      addTearDown(subscription.cancel);
+
+      await cubit.send('lunchbox');
+
+      expect(emissions.length, lessThan(20));
+      final last = cubit.state.messages.last;
+      expect(last.status, MessageStatus.done);
+      expect(last.text, words.join(' '));
+    });
 
     test('keeps the partial text and ends as stopped after stop()', () async {
       final cubit = ChatCubit(
@@ -104,6 +126,36 @@ void main() {
         expect(cubit.state.isGenerating, isFalse);
       },
     );
+
+    test('never logs the question or the answer text', () async {
+      final logs = <String>[];
+      final originalDebugPrint = debugPrint;
+      final originalObserver = Bloc.observer;
+      debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
+      Bloc.observer = const AppBlocObserver();
+      addTearDown(() {
+        debugPrint = originalDebugPrint;
+        Bloc.observer = originalObserver;
+      });
+      final cubit = ChatCubit(
+        FakeLlmEngine(
+          wordDelay: Duration.zero,
+          answer: 'Secretanswer [[P003]] and more',
+        ),
+        repository,
+      );
+      addTearDown(cubit.close);
+
+      await cubit.send('secretquestion lunchbox for school');
+      await cubit.send('asdfgh secretnomatch');
+
+      expect(logs, isNotEmpty);
+      final all = logs.join('\n').toLowerCase();
+      expect(all, isNot(contains('secretquestion')));
+      expect(all, isNot(contains('secretanswer')));
+      expect(all, isNot(contains('secretnomatch')));
+      expect(all, isNot(contains('lunchbox for school')));
+    });
 
     test('answers with the fixed reply and skips the engine when nothing '
         'matches', () async {

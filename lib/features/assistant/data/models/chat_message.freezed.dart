@@ -33,10 +33,6 @@ bool operator ==(Object other) {
 @override
 int get hashCode => Object.hash(runtimeType,text,isUser,status,const DeepCollectionEquality().hash(products),tokensPerSecond,failure);
 
-@override
-String toString() {
-  return 'ChatMessage(text: $text, isUser: $isUser, status: $status, products: $products, tokensPerSecond: $tokensPerSecond, failure: $failure)';
-}
 
 
 }
@@ -211,8 +207,8 @@ return $default(_that.text,_that.isUser,_that.status,_that.products,_that.tokens
 /// @nodoc
 
 
-class _ChatMessage implements ChatMessage {
-  const _ChatMessage({required this.text, required this.isUser, this.status = MessageStatus.done, final  List<Product> products = const [], this.tokensPerSecond, this.failure}): _products = products;
+class _ChatMessage extends ChatMessage {
+  const _ChatMessage({required this.text, required this.isUser, this.status = MessageStatus.done, final  List<Product> products = const [], this.tokensPerSecond, this.failure}): _products = products,super._();
   
 
 @override final  String text;
@@ -247,10 +243,6 @@ bool operator ==(Object other) {
 @override
 int get hashCode => Object.hash(runtimeType,text,isUser,status,const DeepCollectionEquality().hash(_products),tokensPerSecond,failure);
 
-@override
-String toString() {
-  return 'ChatMessage(text: $text, isUser: $isUser, status: $status, products: $products, tokensPerSecond: $tokensPerSecond, failure: $failure)';
-}
 
 
 }

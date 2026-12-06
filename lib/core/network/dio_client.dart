@@ -21,6 +21,6 @@ Dio createDio({required AuthInterceptor authInterceptor}) {
       authInterceptor,
       if (Env.isDevelopment) PrettyDioLogger(requestBody: true),
       // Last, so auth headers and logging still run on mocked requests.
-      if (Env.isDevelopment && Env.useMockApi) MockApiInterceptor(),
+      if (Env.useMockApi && !Env.isProduction) MockApiInterceptor(),
     ]);
 }

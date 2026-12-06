@@ -1,0 +1,336 @@
+{
+  "status": 200,
+  "delay_ms": 300,
+  "body": [
+    {
+      "id": "P001",
+      "name": "Insulated Lunchbox",
+      "category": "kitchen",
+      "priceCents": 1200,
+      "description": "Keeps food cold for hours.",
+      "tags": [
+        "lunch",
+        "insulated"
+      ]
+    },
+    {
+      "id": "P002",
+      "name": "Bento Lunchbox",
+      "category": "kitchen",
+      "priceCents": 1800,
+      "description": "Four-compartment lunchbox.",
+      "tags": [
+        "lunch",
+        "bento"
+      ]
+    },
+    {
+      "id": "P003",
+      "name": "Stainless Steel Lunchbox",
+      "category": "kitchen",
+      "priceCents": 2400,
+      "description": "Leak-proof steel lunchbox.",
+      "tags": [
+        "lunch",
+        "steel"
+      ]
+    },
+    {
+      "id": "P004",
+      "name": "Electric Kettle 1.7L",
+      "category": "kitchen",
+      "priceCents": 3900,
+      "description": "Fast-boil glass kettle.",
+      "tags": [
+        "kettle",
+        "glass"
+      ]
+    },
+    {
+      "id": "P005",
+      "name": "Stovetop Kettle",
+      "category": "kitchen",
+      "priceCents": 2900,
+      "description": "Classic whistling kettle.",
+      "tags": [
+        "kettle",
+        "stovetop"
+      ]
+    },
+    {
+      "id": "P006",
+      "name": "Gooseneck Kettle",
+      "category": "kitchen",
+      "priceCents": 5900,
+      "description": "Precision pour kettle for coffee.",
+      "tags": [
+        "kettle",
+        "coffee"
+      ]
+    },
+    {
+      "id": "P007",
+      "name": "Kids Backpack",
+      "category": "kids",
+      "priceCents": 2900,
+      "description": "Small backpack for school days.",
+      "tags": [
+        "backpack",
+        "school"
+      ]
+    },
+    {
+      "id": "P008",
+      "name": "Colouring Set",
+      "category": "kids",
+      "priceCents": 1500,
+      "description": "64 pencils and a sketch pad.",
+      "tags": [
+        "art",
+        "pencils"
+      ]
+    },
+    {
+      "id": "P009",
+      "name": "Wooden Blocks",
+      "category": "kids",
+      "priceCents": 2700,
+      "description": "100-piece building blocks.",
+      "tags": [
+        "toy",
+        "wood"
+      ]
+    },
+    {
+      "id": "P010",
+      "name": "Kids Water Bottle",
+      "category": "kids",
+      "priceCents": 1400,
+      "description": "Spill-proof 350ml bottle.",
+      "tags": [
+        "bottle",
+        "school"
+      ]
+    },
+    {
+      "id": "P011",
+      "name": "Story Book Bundle",
+      "category": "kids",
+      "priceCents": 2200,
+      "description": "Five illustrated bedtime stories.",
+      "tags": [
+        "books",
+        "bedtime"
+      ]
+    },
+    {
+      "id": "P012",
+      "name": "Puzzle 48 Piece",
+      "category": "kids",
+      "priceCents": 1900,
+      "description": "Floor puzzle with an animal theme.",
+      "tags": [
+        "puzzle",
+        "toy"
+      ]
+    },
+    {
+      "id": "P013",
+      "name": "Linen Cushion Cover",
+      "category": "home",
+      "priceCents": 1600,
+      "description": "Soft linen, 45x45cm.",
+      "tags": [
+        "cushion",
+        "linen"
+      ]
+    },
+    {
+      "id": "P014",
+      "name": "Scented Candle",
+      "category": "home",
+      "priceCents": 2100,
+      "description": "Soy candle, vanilla and cedar.",
+      "tags": [
+        "candle",
+        "scented"
+      ]
+    },
+    {
+      "id": "P015",
+      "name": "Throw Blanket",
+      "category": "home",
+      "priceCents": 4900,
+      "description": "Chunky knit throw.",
+      "tags": [
+        "blanket",
+        "knit"
+      ]
+    },
+    {
+      "id": "P016",
+      "name": "Table Lamp",
+      "category": "home",
+      "priceCents": 5500,
+      "description": "Warm-light ceramic lamp.",
+      "tags": [
+        "lamp",
+        "ceramic"
+      ]
+    },
+    {
+      "id": "P017",
+      "name": "Storage Basket",
+      "category": "home",
+      "priceCents": 2600,
+      "description": "Woven basket with handles.",
+      "tags": [
+        "storage",
+        "woven"
+      ]
+    },
+    {
+      "id": "P018",
+      "name": "Wall Clock",
+      "category": "home",
+      "priceCents": 3200,
+      "description": "Silent quartz wall clock.",
+      "tags": [
+        "clock",
+        "wall"
+      ]
+    },
+    {
+      "id": "P019",
+      "name": "Hiking Backpack 30L",
+      "category": "outdoor",
+      "priceCents": 8900,
+      "description": "Ventilated daypack with rain cover.",
+      "tags": [
+        "backpack",
+        "hiking"
+      ]
+    },
+    {
+      "id": "P020",
+      "name": "Camping Chair",
+      "category": "outdoor",
+      "priceCents": 4500,
+      "description": "Folding chair with cup holder.",
+      "tags": [
+        "camping",
+        "chair"
+      ]
+    },
+    {
+      "id": "P021",
+      "name": "Picnic Blanket",
+      "category": "outdoor",
+      "priceCents": 3400,
+      "description": "Waterproof backing, fits four.",
+      "tags": [
+        "picnic",
+        "blanket"
+      ]
+    },
+    {
+      "id": "P022",
+      "name": "Trekking Poles",
+      "category": "outdoor",
+      "priceCents": 6900,
+      "description": "Pair of adjustable aluminium poles.",
+      "tags": [
+        "hiking",
+        "poles"
+      ]
+    },
+    {
+      "id": "P023",
+      "name": "Insulated Water Bottle",
+      "category": "outdoor",
+      "priceCents": 3100,
+      "description": "1L steel bottle, 24h cold.",
+      "tags": [
+        "bottle",
+        "steel"
+      ]
+    },
+    {
+      "id": "P024",
+      "name": "Headlamp",
+      "category": "outdoor",
+      "priceCents": 2800,
+      "description": "300 lumen rechargeable headlamp.",
+      "tags": [
+        "light",
+        "camping"
+      ]
+    },
+    {
+      "id": "P025",
+      "name": "Wireless Earbuds",
+      "category": "tech",
+      "priceCents": 7900,
+      "description": "Bluetooth 5.3 with charging case.",
+      "tags": [
+        "audio",
+        "bluetooth"
+      ]
+    },
+    {
+      "id": "P026",
+      "name": "Phone Stand",
+      "category": "tech",
+      "priceCents": 1900,
+      "description": "Adjustable aluminium stand.",
+      "tags": [
+        "phone",
+        "desk"
+      ]
+    },
+    {
+      "id": "P027",
+      "name": "USB-C Cable 2m",
+      "category": "tech",
+      "priceCents": 1300,
+      "description": "Braided fast-charge cable.",
+      "tags": [
+        "cable",
+        "usb-c"
+      ]
+    },
+    {
+      "id": "P028",
+      "name": "Power Bank 10000mAh",
+      "category": "tech",
+      "priceCents": 4200,
+      "description": "Slim portable charger.",
+      "tags": [
+        "battery",
+        "portable"
+      ]
+    },
+    {
+      "id": "P029",
+      "name": "Smart Plug",
+      "category": "tech",
+      "priceCents": 1800,
+      "description": "Wi-Fi plug with scheduling.",
+      "tags": [
+        "smart-home",
+        "wifi"
+      ]
+    },
+    {
+      "id": "P030",
+      "name": "Webcam 1080p",
+      "category": "tech",
+      "priceCents": 5600,
+      "description": "Plug-and-play USB webcam.",
+      "tags": [
+        "video",
+        "usb"
+      ]
+    }
+  ]
+}

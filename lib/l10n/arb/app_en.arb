@@ -10,5 +10,11 @@
     "errorServer": "Something went wrong on our side. Try again later.",
     "errorUnknown": "Something went wrong. Try again.",
     "errorPageNotFound": "This page doesn't exist.",
-    "goHome": "Go to home"
+    "goHome": "Go to home",
+    "catalogEmpty": "No products yet",
+    "categoryKitchen": "Kitchen",
+    "categoryKids": "Kids",
+    "categoryHome": "Home",
+    "categoryOutdoor": "Outdoor",
+    "categoryTech": "Tech"
 }

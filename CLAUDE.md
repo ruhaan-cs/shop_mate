@@ -50,3 +50,4 @@ App settings (skills read these; change them here when the app changes):
 <!-- Facts specific to this app: API quirks, product decisions, gotchas. Keep it short. -->
 - Crash tool: not set up yet (reportError only logs)
 - Android Gradle wrapper pinned to 9.5.0 (not Flutter's template 9.1.0) because 9.1.0 could not be downloaded behind the network's TLS proxy; `android.builtInKotlin=false` matches Flutter 3.44.9's template (plugins still apply kotlin-android).
+- `flutter run` (3.44.9) never prints "Debug service listening". It prints "A Dart VM Service on <device> is available at: http://127.0.0.1:<port>/<token>/" and a DevTools line containing `uri=ws://127.0.0.1:<port>/<token>/ws`. Wait for `Dart VM Service.*available at`, and also for `Exception|FAILED|Could not build`, with a deadline.

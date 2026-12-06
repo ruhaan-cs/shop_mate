@@ -125,12 +125,12 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Product> products)?  success,TResult Function( AppFailure failure)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<Product> products,  Category? selected)?  success,TResult Function( AppFailure failure)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CatalogInitial() when initial != null:
 return initial();case CatalogLoading() when loading != null:
 return loading();case CatalogSuccess() when success != null:
-return success(_that.products);case CatalogFailure() when failure != null:
+return success(_that.products,_that.selected);case CatalogFailure() when failure != null:
 return failure(_that.failure);case _:
   return orElse();
 
@@ -149,12 +149,12 @@ return failure(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Product> products)  success,required TResult Function( AppFailure failure)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<Product> products,  Category? selected)  success,required TResult Function( AppFailure failure)  failure,}) {final _that = this;
 switch (_that) {
 case CatalogInitial():
 return initial();case CatalogLoading():
 return loading();case CatalogSuccess():
-return success(_that.products);case CatalogFailure():
+return success(_that.products,_that.selected);case CatalogFailure():
 return failure(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -169,12 +169,12 @@ return failure(_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Product> products)?  success,TResult? Function( AppFailure failure)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<Product> products,  Category? selected)?  success,TResult? Function( AppFailure failure)?  failure,}) {final _that = this;
 switch (_that) {
 case CatalogInitial() when initial != null:
 return initial();case CatalogLoading() when loading != null:
 return loading();case CatalogSuccess() when success != null:
-return success(_that.products);case CatalogFailure() when failure != null:
+return success(_that.products,_that.selected);case CatalogFailure() when failure != null:
 return failure(_that.failure);case _:
   return null;
 
@@ -251,7 +251,7 @@ String toString() {
 
 
 class CatalogSuccess implements CatalogState {
-  const CatalogSuccess(final  List<Product> products): _products = products;
+  const CatalogSuccess(final  List<Product> products, {this.selected}): _products = products;
   
 
  final  List<Product> _products;
@@ -261,6 +261,7 @@ class CatalogSuccess implements CatalogState {
   return EqualUnmodifiableListView(_products);
 }
 
+ final  Category? selected;
 
 /// Create a copy of CatalogState
 /// with the given fields replaced by the non-null parameter values.
@@ -272,16 +273,16 @@ $CatalogSuccessCopyWith<CatalogSuccess> get copyWith => _$CatalogSuccessCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogSuccess&&const DeepCollectionEquality().equals(other._products, _products));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogSuccess&&const DeepCollectionEquality().equals(other._products, _products)&&(identical(other.selected, selected) || other.selected == selected));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_products));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_products),selected);
 
 @override
 String toString() {
-  return 'CatalogState.success(products: $products)';
+  return 'CatalogState.success(products: $products, selected: $selected)';
 }
 
 
@@ -292,7 +293,7 @@ abstract mixin class $CatalogSuccessCopyWith<$Res> implements $CatalogStateCopyW
   factory $CatalogSuccessCopyWith(CatalogSuccess value, $Res Function(CatalogSuccess) _then) = _$CatalogSuccessCopyWithImpl;
 @useResult
 $Res call({
- List<Product> products
+ List<Product> products, Category? selected
 });
 
 
@@ -309,10 +310,11 @@ class _$CatalogSuccessCopyWithImpl<$Res>
 
 /// Create a copy of CatalogState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? products = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? products = null,Object? selected = freezed,}) {
   return _then(CatalogSuccess(
 null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
-as List<Product>,
+as List<Product>,selected: freezed == selected ? _self.selected : selected // ignore: cast_nullable_to_non_nullable
+as Category?,
   ));
 }
 

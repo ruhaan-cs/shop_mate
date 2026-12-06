@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shop_mate/core/catalog/catalog_repository.dart';
 import 'package:shop_mate/core/catalog/category.dart';
 import 'package:shop_mate/core/catalog/product.dart';
 import 'package:shop_mate/core/result/result.dart';
@@ -10,6 +11,8 @@ import 'package:shop_mate/features/catalog/cubit/catalog_cubit.dart';
 import 'package:shop_mate/features/catalog/view/catalog_view.dart';
 
 import '../../../helpers/helpers.dart';
+
+class MockCatalogRepository extends Mock implements CatalogRepository {}
 
 class MockCatalogCubit extends MockCubit<CatalogState>
     implements CatalogCubit {}
@@ -58,7 +61,13 @@ void main() {
       expect(find.byKey(const Key('product_tile_P001')), findsOneWidget);
       expect(find.text('Insulated Lunchbox'), findsOneWidget);
       expect(find.text(r'$12.00'), findsOneWidget);
-      expect(find.text('Kitchen'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('product_tile_P001')),
+          matching: find.text('Kitchen'),
+        ),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('product_tile_P002')), findsOneWidget);
       expect(find.text(r'$35.50'), findsOneWidget);
     });
@@ -84,6 +93,36 @@ void main() {
       await tester.tap(find.byKey(const Key('error_retry')));
 
       verify(() => cubit.load()).called(1);
+    });
+
+    testWidgets('selecting the Kitchen chip shows only Kitchen products', (
+      tester,
+    ) async {
+      final repository = MockCatalogRepository();
+      when(
+        repository.getAll,
+      ).thenAnswer((_) async => const Success(products));
+      final realCubit = CatalogCubit(repository);
+      addTearDown(realCubit.close);
+      await realCubit.load();
+      await tester.pumpApp(
+        BlocProvider<CatalogCubit>.value(
+          value: realCubit,
+          child: const Scaffold(body: CatalogView()),
+        ),
+      );
+      expect(find.byKey(const Key('product_tile_P002')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('category_chip_kitchen')));
+      await tester.pump();
+
+      expect(find.byKey(const Key('product_tile_P001')), findsOneWidget);
+      expect(find.byKey(const Key('product_tile_P002')), findsNothing);
+
+      await tester.tap(find.byKey(const Key('category_chip_all')));
+      await tester.pump();
+
+      expect(find.byKey(const Key('product_tile_P002')), findsOneWidget);
     });
   });
 }

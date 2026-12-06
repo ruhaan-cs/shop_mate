@@ -25,6 +25,71 @@ void main() {
 
   setUp(() => repository = MockCatalogRepository());
 
+  group('CatalogCubit.select', () {
+    const mixed = [
+      Product(
+        id: 'P001',
+        name: 'Insulated Lunchbox',
+        category: Category.kitchen,
+        priceCents: 1200,
+        description: 'Keeps lunch cold.',
+        tags: ['lunch'],
+      ),
+      Product(
+        id: 'P002',
+        name: 'Kids Backpack',
+        category: Category.kids,
+        priceCents: 3550,
+        description: 'Fits a school day.',
+        tags: ['school'],
+      ),
+    ];
+
+    setUp(
+      () => when(
+        () => repository.getAll(),
+      ).thenAnswer((_) async => const Success(mixed)),
+    );
+
+    blocTest<CatalogCubit, CatalogState>(
+      'emits only the products of the selected category',
+      build: () => CatalogCubit(repository),
+      act: (cubit) async {
+        await cubit.load();
+        cubit.select(Category.kitchen);
+      },
+      expect: () => [
+        const CatalogState.loading(),
+        const CatalogState.success(mixed),
+        CatalogState.success([mixed.first], selected: Category.kitchen),
+      ],
+    );
+
+    blocTest<CatalogCubit, CatalogState>(
+      'emits the full list again when the selection is cleared',
+      build: () => CatalogCubit(repository),
+      act: (cubit) async {
+        await cubit.load();
+        cubit
+          ..select(Category.kitchen)
+          ..select(null);
+      },
+      expect: () => [
+        const CatalogState.loading(),
+        const CatalogState.success(mixed),
+        CatalogState.success([mixed.first], selected: Category.kitchen),
+        const CatalogState.success(mixed),
+      ],
+    );
+
+    blocTest<CatalogCubit, CatalogState>(
+      'ignores a selection before the catalog has loaded',
+      build: () => CatalogCubit(repository),
+      act: (cubit) => cubit.select(Category.kitchen),
+      expect: () => <CatalogState>[],
+    );
+  });
+
   group('CatalogCubit.load', () {
     blocTest<CatalogCubit, CatalogState>(
       'emits [loading, success] when the catalog loads',

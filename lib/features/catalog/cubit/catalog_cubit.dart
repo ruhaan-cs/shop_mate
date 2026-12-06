@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shop_mate/core/catalog/catalog_repository.dart';
+import 'package:shop_mate/core/catalog/category.dart';
 import 'package:shop_mate/core/catalog/product.dart';
 import 'package:shop_mate/core/debug/agent_log.dart';
 import 'package:shop_mate/core/result/result.dart';
@@ -13,6 +14,7 @@ class CatalogCubit extends Cubit<CatalogState> with SafeRun<CatalogState> {
   CatalogCubit(this._repository) : super(const CatalogState.initial());
 
   final CatalogRepository _repository;
+  List<Product> _all = const [];
 
   /// Loads the catalog. Also the retry action of the error state.
   Future<void> load() => safeRun(
@@ -25,6 +27,7 @@ class CatalogCubit extends Cubit<CatalogState> with SafeRun<CatalogState> {
       if (isClosed) return;
       switch (result) {
         case Success(:final value):
+          _all = value;
           emit(CatalogState.success(value));
         case Failure(:final failure):
           appLog('[CatalogCubit.load] failed: ${failure.message}');
@@ -32,4 +35,18 @@ class CatalogCubit extends Cubit<CatalogState> with SafeRun<CatalogState> {
       }
     },
   );
+
+  /// Filters the loaded catalog to [category]; null shows every product.
+  void select(Category? category) {
+    if (isClosed || state is! CatalogSuccess) return;
+    appLog('[CatalogCubit.select] ${category?.name ?? 'all'}');
+    emit(
+      CatalogState.success(
+        category == null
+            ? _all
+            : _all.where((p) => p.category == category).toList(),
+        selected: category,
+      ),
+    );
+  }
 }

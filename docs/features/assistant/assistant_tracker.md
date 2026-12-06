@@ -4,12 +4,12 @@ Status: `todo` · `doing` · `done` · `blocked`
 
 | # | Task | Status | Note for next task |
 |---|---|---|---|
-| 1 | LlmEngine, FakeLlmEngine, env key and DI | todo | |
-| 2 | Retriever, PromptBuilder, answer parser | todo | |
-| 3 | ChatCubit | todo | |
-| 4 | Chat view and gate page | todo | |
-| 5 | Model setup cubit and screen | todo | |
+| 1 | LlmEngine, FakeLlmEngine, env key and DI | done | `lib/core/llm/{llm_engine,fake_llm_engine,model_file}.dart`; `FakeLlmEngine({wordDelay, answer, generateError, startLoaded})` answers with the first 2 ids found on prompt lines starting `[[ID]]`; `load()` sets loaded, so `startLoaded:false` works for setup tests. `Env.llmEngine` (enum `LlmEngineKind`, default fake); get_it `LlmEngine` lazy singleton, gemma throws UnimplementedError. |
+| 2 | Retriever, PromptBuilder, answer parser | done | `lib/features/assistant/data/{retriever,prompt_builder,answer_parser}.dart`, all pure Dart: `Retriever().retrieve(q, catalog)`; `PromptBuilder().build(question:, products:, history: List<ChatTurn>)` (`ChatTurn(isUser:, text:)`, defined in prompt_builder.dart); `AnswerParser.parse(answer, catalog)` -> `ParsedAnswer{products, unknownIds}` (caller logs unknown ids), `AnswerParser.displayText(answer)`. Test fixture: `fixtureProducts` in `test/helpers/catalog_fixtures.dart`. |
+| 3 | ChatCubit | done | `ChatCubit(LlmEngine, CatalogRepository)`: `send(text)`, `stop()`; `kMaxQuestionLength` = 300. State `ChatState{messages}` + `isGenerating`; `ChatMessage{text (raw, with ids), isUser, status: streaming/done/stopped/error/noMatch, products, tokensPerSecond, failure}` in `data/models/chat_message.dart`. `noMatch` has empty text: the view shows the fixed l10n reply. Emits per chunk (throttling is task 8); it doesn't log text, only `chars=`. Lifecycle pause -> call `stop()` from the view. |
+| 4 | Chat view and gate page | done | `AssistantPage` (key `assistant_page`) shows `ChatView` when `getIt<LlmEngine>().isLoaded` (else an empty box for task 5 to replace); `ChatView` in `view/chat_view.dart` (stops the answer on `AppLifecycleState.paused`), widgets in `view/widgets/{message_bubble,product_card,chat_input_bar}.dart`. Home test registers `FakeLlmEngine` in get_it. Removed l10n `assistantComingSoon`. No auto-scroll yet (task 7). |
+| 5 | Model setup cubit and screen | done | `ModelSetupCubit(engine, ModelFileChecker)`: `check()` / `load()`; states checking, missing, incomplete, found, loading(progress?), ready, loadFailed, failure. `ModelFileChecker` + `ModelFile{path, bundleId, sizeBytes}` in `lib/core/llm/model_file_checker.dart` (get_it lazy singleton, untested IO). Gate in `AssistantPage`: setup until `ModelReady`, then chat. Task 6: only register `GemmaLlmEngine`; `GemmaLlmEngine.load` should call `onProgress` and throw on failure. |
 | 6 | GemmaLlmEngine and iOS setup | todo | |
 | 7 | UX picks: starter questions and auto-scroll | todo | |
 | 8 | Performance picks: throttled streaming and non-blocking load | todo | |
-| 9 | Privacy and observability picks | todo | |
+| 9 | Privacy and observability picks | todo | MUST FIX: `AppBlocObserver.onChange` (`lib/bootstrap.dart:19`) logs the whole `ChatState` with `appLog`, so questions and answers reach the logs and the release breadcrumbs. Seen in the dev run after task 3. Stop `ChatCubit` states from being printed (for example skip them in the observer, or give `ChatMessage` a text-free `toString`). | |

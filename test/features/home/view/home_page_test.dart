@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shop_mate/core/di/injection.dart';
+import 'package:shop_mate/core/llm/fake_llm_engine.dart';
+import 'package:shop_mate/core/llm/llm_engine.dart';
 import 'package:shop_mate/features/assistant/view/assistant_page.dart';
 import 'package:shop_mate/features/home/view/home_page.dart';
 import 'package:shop_mate/l10n/l10n.dart';
@@ -22,9 +25,10 @@ void main() {
       expect(find.text('No products yet'), findsOneWidget);
     });
 
-    testWidgets('Ask ShopMate FAB opens the assistant placeholder and back '
+    testWidgets('Ask ShopMate FAB opens the assistant chat and back '
         'returns', (tester) async {
       stubCatalogRepository();
+      getIt.registerSingleton<LlmEngine>(FakeLlmEngine());
       final router = GoRouter(
         routes: [
           GoRoute(
@@ -55,7 +59,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('assistant_page')), findsOneWidget);
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.byKey(const Key('chat_input')), findsOneWidget);
 
       router.pop();
       await tester.pumpAndSettle();

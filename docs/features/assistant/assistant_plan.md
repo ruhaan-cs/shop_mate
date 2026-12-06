@@ -27,7 +27,7 @@ Run on: ios <!-- iPhone 16 for the real model, iOS Simulator (iPhone 17 Pro) wit
 - Each `generate` call is stateless: history (last 4 messages) goes in the prompt via PromptBuilder. Prices come only from `CatalogRepository`.
 - tok/s = streamed chunks / seconds from first chunk to done.
 - Lifecycle: `ChatCubit.close()` and `AppLifecycleState.paused` call `engine.cancel()`; partial text kept as "stopped". Send disabled while generating (Stop shown).
-- Setup states: missing, size mismatch (error "File incomplete: X of Y bytes", no Load), load error ("model needs ~1.5 GB free RAM" + Retry), loading (progress, indeterminate if none), Re-check action and on app resume. Fake mode skips the file check.
+- Setup states: missing, size mismatch (error "File incomplete: X of Y bytes", no Load), load error ("model needs ~1.5 GB free RAM" + Retry), loading (progress, indeterminate if none), Re-check action and on app resume. Fake mode never shows setup (the fake starts loaded), so there is no file-check skip. `ModelFile` also carries the bundle id for the copy command; `path_provider` added as a direct dependency.
 - Input: trimmed, no empty send, max 300 chars. Strings in `app_en.arb` + `app_es.arb`. 48dp targets, semantics labels, usable at 1.5x text, dark mode via theme.
 - Picks kept: starter-question chips, auto-scroll (stops if user scrolls up), non-blocking load with progress, throttled rebuilds while streaming (~50 ms), never log chat text, content-free logs at load / generate / cancel.
 

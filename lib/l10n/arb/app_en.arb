@@ -19,5 +19,49 @@
     "categoryOutdoor": "Outdoor",
     "categoryTech": "Tech",
     "assistantTitle": "Ask ShopMate",
-    "assistantComingSoon": "Coming soon"
+    "chatInputHint": "Ask about our products",
+    "chatSend": "Send",
+    "chatStop": "Stop",
+    "chatEmpty": "Ask me about the products in our catalog.",
+    "chatThinking": "Thinking…",
+    "chatStopped": "Stopped",
+    "chatNoMatch": "I couldn't find a matching product. Try describing what you need in other words.",
+    "chatTokensBadge": "on-device · {tokensPerSecond} tok/s",
+    "@chatTokensBadge": {
+        "placeholders": {
+            "tokensPerSecond": {
+                "type": "String"
+            }
+        }
+    },
+    "modelStatusChecking": "Checking the model…",
+    "modelStatusMissing": "Model file not found",
+    "modelStatusIncomplete": "File incomplete: {actual} of {expected} bytes",
+    "@modelStatusIncomplete": {
+        "placeholders": {
+            "actual": {
+                "type": "String"
+            },
+            "expected": {
+                "type": "String"
+            }
+        }
+    },
+    "modelStatusFound": "Model file found",
+    "modelStatusLoading": "Loading the model…",
+    "modelStatusReady": "Model ready",
+    "modelStatusLoadFailed": "Couldn't load the model. It needs about 1.5 GB of free memory.",
+    "modelPathLabel": "Model file path",
+    "modelInstructionsTitle": "Copy the model to your iPhone",
+    "modelInstructionsFinder": "Finder: connect your iPhone, select it in the sidebar, open the Files tab and drag {fileName} onto ShopMate.",
+    "@modelInstructionsFinder": {
+        "placeholders": {
+            "fileName": {
+                "type": "String"
+            }
+        }
+    },
+    "modelInstructionsTerminal": "Terminal: on your Mac run this command. Find the device id with xcrun devicectl list devices.",
+    "modelLoadButton": "Load model",
+    "modelRecheckButton": "Check again"
 }

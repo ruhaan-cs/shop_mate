@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shop_mate/core/catalog/catalog_repository.dart';
 import 'package:shop_mate/core/network/auth_interceptor.dart';
 import 'package:shop_mate/core/network/dio_client.dart';
 import 'package:shop_mate/core/storage/token_storage.dart';
@@ -12,8 +13,7 @@ void configureDependencies() {
   getIt
     ..registerLazySingleton(TokenStorage.new)
     ..registerLazySingleton(() => AuthInterceptor(storage: getIt()))
-    ..registerLazySingleton<Dio>(() => createDio(authInterceptor: getIt()));
-
-  // Feature repositories go below, one line each:
-  // getIt.registerLazySingleton(() => AuthRepository(getIt()));
+    ..registerLazySingleton<Dio>(() => createDio(authInterceptor: getIt()))
+    // Repositories go below, one line each:
+    ..registerLazySingleton(() => CatalogRepository(getIt()));
 }

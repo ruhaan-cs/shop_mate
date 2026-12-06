@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:shop_mate/core/debug/error_reporter.dart';
 import 'package:shop_mate/core/router/route_error_page.dart';
+import 'package:shop_mate/features/assistant/view/assistant_page.dart';
 import 'package:shop_mate/features/catalog/view/product_detail_page.dart';
 import 'package:shop_mate/features/home/view/home_page.dart';
 
@@ -28,6 +29,10 @@ final GoRouter appRouter = GoRouter(
       path: ProductDetailPage.path,
       builder: (context, state) =>
           ProductDetailPage(id: state.pathParameters['id'] ?? ''),
+    ),
+    GoRoute(
+      path: AssistantPage.path,
+      builder: (context, state) => const AssistantPage(),
     ),
   ],
 )..routerDelegate.addListener(_trackRoute);
